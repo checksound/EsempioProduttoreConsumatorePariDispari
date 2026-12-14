@@ -1,7 +1,7 @@
 
 public class App {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		Buffer buff = new Buffer();
 		
 		Produttore prod = new Produttore("Prod", buff, 10);
@@ -12,6 +12,10 @@ public class App {
 		prod.start();
 		conPari.start();
 		conDispari.start();
+
+		prod.join();
+        conPari.interrupt();
+		conDispari.interrupt();
 		
 	}
 

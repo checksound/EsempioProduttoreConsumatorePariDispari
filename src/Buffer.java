@@ -7,48 +7,36 @@ public class Buffer {
 
 	public synchronized int getPari() {
 		
-		while(isEmpty)
+		while(isEmpty || value % 2 == 1)
 			try {
 				wait();
 			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+				Thread.currentThread().interrupt();
+            	return -1;
 			}
 		
-		while(value%2==1)
-			try {
-				wait();
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		
-		notifyAll();
 		isEmpty = true;
-		return value;
+		int result = value;
+		notifyAll();
+
+		return result;
 	}
 	
 	public synchronized int getDispari() {
 		
-		while(isEmpty)
+		while(isEmpty || value % 2 == 0)
 			try {
 				wait();
 			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+				Thread.currentThread().interrupt();
+            	return -1;
 			}
 		
-		while(value%2==0)
-			try {
-				wait();
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		
-		notifyAll();
 		isEmpty = true;
-		return value;
+		int result = value;
+		notifyAll();
+
+		return result;
 	}
 
 	public synchronized void put(int value) {
@@ -56,14 +44,13 @@ public class Buffer {
 			try {
 				wait();
 			} catch (InterruptedException e) {
-				e.printStackTrace();
+				Thread.currentThread().interrupt();
+				return;
 			}
 		
-		notifyAll();
 		this.value = value;
 		this.isEmpty = false;
-	}
-	
-	
+		notifyAll();
+	}	
 
 }
