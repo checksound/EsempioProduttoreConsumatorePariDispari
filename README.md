@@ -7,4 +7,4 @@ solo se nel buffer c'è un numero dispari.
 ![](./Diagramma_Produttore-Consumatori_con_Buffer_Condiviso.png)
 La classe [Buffer](./src/Buffer.java), l'[App](./src/App.java) il programma, il thread
 [Produttore](./src/Produttore.java) di numeri random e i due thread consumatori
-[ConsumatorePari](./src/ConsumatorePari.java), [ConsumatoreDispari](./ConsumatoreDispari.java).
+[ConsumatorePari](./src/ConsumatorePari.java), [ConsumatoreDispari](./src/ConsumatoreDispari.java).
